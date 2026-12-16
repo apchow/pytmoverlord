@@ -174,20 +174,4 @@ Open **http://localhost:7860** (Gradio workbench at **/gradio**).
 3. **Underwriter handoff**
    - **Export NBFC Underwriting Brief (.md)** downloads the audit, hash and UTR packet.
 
----
-
-## ☁️ Deploy Free
-
-On **Hugging Face Spaces** (about 2 minutes):
-
-1. Go to https://huggingface.co/new-space, name it `paytm-overlord`, choose **SDK: Docker (Blank)** and **CPU Basic (Free)**.
-2. Upload this repo's files (or `git push` to the Space repo).
-3. *(Optional)* Add a secret `GEMINI_API_KEY` under **Settings → Variables and secrets**.
-4. After the ~90 s Docker build, the app is live at `/` and Gradio at `/gradio`.
-
-Or locally with Docker:
-
-```bash
-docker build -t paytm-overlord .
-docker run -p 7860:7860 paytm-overlord
-```
+ 
