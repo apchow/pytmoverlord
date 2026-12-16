@@ -9,6 +9,7 @@ Serves:
   - `/api/recalculate`  -> Live 25% daily Soundbox safe-cap & 3-NBFC offer re-ranking
   - `/api/disburse`     -> Closed-loop direct-to-supplier disbursement + SQLite UTR persistence
   - `/api/ledger`       -> Live SQLite audit & underwriting ledger feed
+  - `/api/pilot-metrics`-> Pilot proof metrics (blocks, fraud prevented) from the ledger
   - `/api/export-brief` -> Downloadable Markdown NBFC Underwriting & Audit Brief
   - `/gradio`           -> Mounted Gradio workbench UI
 """
@@ -35,6 +36,7 @@ from agent.credit_engine import (
 from agent.graph import (
     DEFAULT_DB_PATH,
     generate_underwriting_brief_markdown,
+    get_pilot_metrics,
     get_recent_ledger_entries,
     record_disbursement_in_ledger,
     run_overlord_pipeline,
@@ -213,6 +215,10 @@ def create_fastapi_app() -> FastAPI:
     @api.get("/api/ledger")
     def api_ledger(limit: int = 10):
         return get_recent_ledger_entries(db_path=_get_db_path(), limit=limit)
+
+    @api.get("/api/pilot-metrics")
+    def api_pilot_metrics():
+        return get_pilot_metrics(db_path=_get_db_path())
 
     @api.post("/api/export-brief")
     def api_export_brief(req: ExportBriefRequest):

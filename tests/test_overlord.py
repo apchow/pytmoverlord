@@ -283,3 +283,15 @@ def test_end_to_end_web_api_all_buttons(tmp_path: Path, monkeypatch: pytest.Monk
     r_exp = client.post("/api/export-brief", json={"state": k_data, "disbursement": receipt})
     assert r_exp.status_code == 200
     assert receipt["utr_id"] in r_exp.text
+
+
+def test_pilot_metrics_endpoint(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("OVERLORD_DB_PATH", str(tmp_path / "pilot.db"))
+    client = TestClient(create_fastapi_app())
+    client.post("/api/run-preset", json={"preset": "kirana", "daily_qr_volume": 15000})
+    client.post("/api/run-preset", json={"preset": "electronics", "daily_qr_volume": 15000})
+    m = client.get("/api/pilot-metrics").json()
+    assert m["invoices_audited"] == 2
+    assert m["invoices_blocked"] == 1
+    assert m["fraud_prevented_inr"] == 12000.0

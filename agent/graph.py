@@ -693,6 +693,31 @@ def get_recent_ledger_entries(
     return [dict(r) for r in rows]
 
 
+def get_pilot_metrics(db_path: str = DEFAULT_DB_PATH) -> dict[str, Any]:
+    """Pilot proof metrics computed from the ledger (no personal data returned)."""
+    init_ledger_db(db_path)
+    with sqlite3.connect(str(db_path)) as conn:
+        total, blocked, disbursed, invoiced, fraud = conn.execute(
+            """
+            SELECT COUNT(*),
+                   COALESCE(SUM(credit_decision = 'CREDIT_BLOCKED'), 0),
+                   COALESCE(SUM(credit_decision = 'DISBURSED_CLOSED_LOOP'), 0),
+                   COALESCE(SUM(invoiced_amount), 0),
+                   COALESCE(SUM(fraud_prevented_amount), 0)
+            FROM overlord_ledger
+            """
+        ).fetchone()
+    return {
+        "invoices_audited": total,
+        "invoices_blocked": blocked,
+        "invoices_disbursed": disbursed,
+        "block_rate": round(blocked / total, 4) if total else 0.0,
+        "total_invoiced_inr": round(invoiced, 2),
+        "fraud_prevented_inr": round(fraud, 2),
+        "overbilling_caught_pct": round(fraud / invoiced, 4) if invoiced else 0.0,
+    }
+
+
 # ---------------------------------------------------------------------------
 # Graph Builder & Runner
 # ---------------------------------------------------------------------------
