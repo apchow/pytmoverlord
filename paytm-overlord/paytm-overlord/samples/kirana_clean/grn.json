@@ -1,0 +1,46 @@
+{
+  "doc_type": "GOODS_RECEIPT_NOTE",
+  "doc_number": "GRN-BLR-2026-0841",
+  "po_reference": "PO-BLR-2026-0841",
+  "date": "2026-12-15",
+  "received_by": "Ramesh Gowda (Store Manager)",
+  "merchant": {
+    "name": "Sri Lakshmi Super Mart (Kirana)",
+    "paytm_mid": "PTMBLR99401284",
+    "gstin": "29AABCS1429B1Z5",
+    "location": "Mathikere, Bengaluru, Karnataka"
+  },
+  "supplier": {
+    "name": "Metro Wholesale FMCG Distributors Pvt Ltd",
+    "gstin": "29AADCM7721K1Z8",
+    "upi_id": "metrowholesale.blr@paytm",
+    "bank_account": "HDFC0001204 / XXXX-XXXX-8821"
+  },
+  "items": [
+    {
+      "sku": "SKU-FORTUNE-15L",
+      "description": "Fortune Sunlite Refined Sunflower Oil 15L Tin",
+      "qty": 10,
+      "condition": "SEALED_OK"
+    },
+    {
+      "sku": "SKU-AMUL-GHEE-1L",
+      "description": "Amul Pure Ghee 1L Carton Pack",
+      "qty": 20,
+      "condition": "SEALED_OK"
+    },
+    {
+      "sku": "SKU-COLGATE-200G",
+      "description": "Colgate Strong Teeth 200g Wholesale Case",
+      "qty": 20,
+      "condition": "SEALED_OK"
+    },
+    {
+      "sku": "SKU-BASMATI-25K",
+      "description": "Unbranded Basmati Rice 25kg Loose Sack",
+      "qty": 4,
+      "condition": "SEALED_OK"
+    }
+  ],
+  "remarks": "All 54 units physically verified and unloaded at Mathikere store dock."
+}

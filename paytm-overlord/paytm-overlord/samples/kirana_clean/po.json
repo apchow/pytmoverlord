@@ -1,0 +1,62 @@
+{
+  "doc_type": "PURCHASE_ORDER",
+  "doc_number": "PO-BLR-2026-0841",
+  "date": "2026-12-14",
+  "merchant": {
+    "name": "Sri Lakshmi Super Mart (Kirana)",
+    "paytm_mid": "PTMBLR99401284",
+    "gstin": "29AABCS1429B1Z5",
+    "location": "Mathikere, Bengaluru, Karnataka"
+  },
+  "supplier": {
+    "name": "Metro Wholesale FMCG Distributors Pvt Ltd",
+    "gstin": "29AADCM7721K1Z8",
+    "upi_id": "metrowholesale.blr@paytm",
+    "bank_account": "HDFC0001204 / XXXX-XXXX-8821"
+  },
+  "items": [
+    {
+      "sku": "SKU-FORTUNE-15L",
+      "description": "Fortune Sunlite Refined Sunflower Oil 15L Tin",
+      "qty": 10,
+      "unit_price": 1600.00,
+      "gst_rate": 5.0,
+      "taxable_value": 16000.00,
+      "gst_amount": 800.00,
+      "line_total": 16800.00
+    },
+    {
+      "sku": "SKU-AMUL-GHEE-1L",
+      "description": "Amul Pure Ghee 1L Carton Pack",
+      "qty": 20,
+      "unit_price": 500.00,
+      "gst_rate": 12.0,
+      "taxable_value": 10000.00,
+      "gst_amount": 1200.00,
+      "line_total": 11200.00
+    },
+    {
+      "sku": "SKU-COLGATE-200G",
+      "description": "Colgate Strong Teeth 200g Wholesale Case",
+      "qty": 20,
+      "unit_price": 500.00,
+      "gst_rate": 18.0,
+      "taxable_value": 10000.00,
+      "gst_amount": 1800.00,
+      "line_total": 11800.00
+    },
+    {
+      "sku": "SKU-BASMATI-25K",
+      "description": "Unbranded Basmati Rice 25kg Loose Sack",
+      "qty": 4,
+      "unit_price": 2050.00,
+      "gst_rate": 0.0,
+      "taxable_value": 8200.00,
+      "gst_amount": 0.00,
+      "line_total": 8200.00
+    }
+  ],
+  "subtotal": 44200.00,
+  "total_gst": 3800.00,
+  "grand_total": 48000.00
+}

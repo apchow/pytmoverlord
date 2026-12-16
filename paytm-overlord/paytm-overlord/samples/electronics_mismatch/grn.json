@@ -1,0 +1,28 @@
+{
+  "doc_type": "GOODS_RECEIPT_NOTE",
+  "doc_number": "GRN-SPR-2026-1192",
+  "po_reference": "PO-SPR-2026-1192",
+  "date": "2026-12-15",
+  "received_by": "Karthik Nair (Inventory Lead)",
+  "merchant": {
+    "name": "Namma Gadget Hub (Mobile Accessories)",
+    "paytm_mid": "PTMSPR44810293",
+    "gstin": "29ABCPN8841M1Z2",
+    "location": "SP Road, Bengaluru, Karnataka"
+  },
+  "supplier": {
+    "name": "Deccan Techlink Accessories LLP",
+    "gstin": "29AAECD5519Q1Z7",
+    "upi_id": "deccantechlink.sp@paytm",
+    "bank_account": "ICIC0000047 / XXXX-XXXX-4190"
+  },
+  "items": [
+    {
+      "sku": "SKU-GAN65-COMBO-BOX",
+      "description": "65W GaN Fast Charger + Braided Type-C Wholesale Box (5 pcs/box)",
+      "qty": 18,
+      "condition": "SHORT_DELIVERY_2_BOXES_MISSING"
+    }
+  ],
+  "remarks": "Only 18 boxes unloaded by courier tempo KA-01-MG-4920; 2 boxes missing from consignment."
+}

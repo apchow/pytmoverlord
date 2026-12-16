@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paytm Overlord — Trade-Verified Just-in-Time Merchant Credit</title>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap" />
+  <style>
+    :root {
+      --yellow: #ffe17c;
+      --charcoal: #171e19;
+      --sage: #b7c6c2;
+      --white: #ffffff;
+      --black: #000000;
+      --zinc: #f4f4f5;
+      --dark-card: #272727;
+      --star: #ffbc2e;
+      --dot-red: #ff5f57;
+      --dot-yellow: #febc2e;
+      --dot-green: #28c840;
+      --font-head: 'Cabinet Grotesk', 'Arial Black', 'Impact', sans-serif;
+      --font-body: 'Satoshi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--charcoal);
+      color: var(--black);
+      font-family: var(--font-body);
+      font-weight: 500;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-head {
+      font-family: var(--font-head);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin: 0;
+    }
+
+    .dot-pattern {
+      background-color: var(--yellow);
+      background-image: radial-gradient(rgba(0, 0, 0, 0.10) 2px, transparent 2px);
+      background-size: 32px 32px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Neo-Brutalist Push Buttons */
+    .nb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 22px;
+      border: 2px solid var(--black);
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      user-select: none;
+    }
+    .nb-btn-black-lg {
+      background: var(--black);
+      color: var(--white);
+      padding: 16px 32px;
+      font-size: 15px;
+      box-shadow: 8px 8px 0px 0px var(--black);
+    }
+    .nb-btn-black-lg:hover:not(:disabled) {
+      transform: translate(4px, 4px);
+      box-shadow: 4px 4px 0px 0px var(--black);
+    }
+    .nb-btn-black {
+      background: var(--black);
+      color: var(--white);
+      box-shadow: 4px 4px 0px 0px var(--black);
+    }
+    .nb-btn-black:hover:not(:disabled) {
+      transform: translate(4px, 4px);
+      box-shadow: 0px 0px 0px 0px var(--black);
+    }
+    .nb-btn-white {
+      background: var(--white);
+      color: var(--black);
+      box-shadow: 4px 4px 0px 0px var(--black);
+    }
+    .nb-btn-white:hover:not(:disabled) {
+      transform: translate(4px, 4px);
+      box-shadow: 0px 0px 0px 0px var(--black);
+    }
+    .nb-btn-sage {
+      background: var(--sage);
+      color: var(--black);
+      box-shadow: 4px 4px 0px 0px var(--black);
+    }
+    .nb-btn-sage:hover:not(:disabled) {
+      background: var(--yellow);
+      transform: translate(4px, 4px);
+      box-shadow: 0px 0px 0px 0px var(--black);
+    }
+    .nb-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* 1. Fixed Navigation (h-20 = 80px) */
+    .nb-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: var(--yellow);
+      border-bottom: 2px solid var(--black);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+    }
+    .nb-nav-inner {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nb-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--black);
+    }
+    .nb-logo-sq {
+      width: 40px;
+      height: 40px;
+      background: var(--black);
+      border: 2px solid var(--black);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nb-logo-text {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.04em;
+    }
+    .nb-nav-links { display: flex; align-items: center; gap: 24px; }
+    .nb-nav-links a {
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .nb-nav-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-width: 900px) { .nb-nav-links { display: none; } }
+
+    /* 2. Hero Section */
+    .nb-hero {
+      padding: 124px 0 72px;
+      border-bottom: 2px solid var(--black);
+    }
+    .nb-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    @media (max-width: 980px) { .nb-hero-grid { grid-template-columns: 1fr; } }
+
+    .nb-pill {
+      display: inline-block;
+      background: var(--white);
+      color: var(--black);
+      border: 2px solid var(--black);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+    .nb-hero h1 {
+      font-size: clamp(44px, 5.8vw, 76px);
+      line-height: 0.96;
+      color: var(--black);
+      margin-bottom: 18px;
+    }
+    .nb-stroke { color: transparent; -webkit-text-stroke: 2px var(--black); }
+    .nb-hero-copy { font-size: 17px; max-width: 520px; margin: 0 0 28px 0; }
+    .nb-cta-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+    /* Browser Mockup Dashboard */
+    .browser-mockup {
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 16px;
+      box-shadow: 12px 12px 0px 0px var(--black);
+      overflow: hidden;
+    }
+    .browser-bar {
+      background: var(--black);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .browser-dots { display: flex; gap: 7px; }
+    .browser-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .browser-url { font-family: var(--font-mono); font-size: 11px; color: var(--sage); }
+    .browser-body { padding: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mock-card-sage { background: var(--sage); border: 2px solid var(--black); border-radius: 10px; padding: 14px; }
+    .mock-card-dark { background: var(--charcoal); color: var(--white); border: 2px solid var(--black); border-radius: 10px; padding: 14px; }
+    .mock-chart-box { grid-column: 1 / -1; background: var(--white); border: 2px solid var(--black); border-radius: 10px; padding: 14px; }
+    .mock-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 88px; margin-top: 10px; }
+    .mock-bar { border: 2px solid var(--black); border-radius: 6px 6px 0 0; background: var(--yellow); }
+    .mock-bar.sage { background: var(--sage); }
+
+    /* 3. Social Proof Marquee */
+    .nb-marquee-wrap {
+      background: var(--charcoal);
+      border-bottom: 2px solid var(--black);
+      padding: 20px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .nb-marquee-track {
+      display: inline-flex;
+      gap: 56px;
+      animation: nb-scroll 24s linear infinite;
+    }
+    .nb-marquee-item {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--sage);
+      opacity: 0.5;
+      letter-spacing: 0.04em;
+    }
+    @keyframes nb-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* 4. LIVE WORKBENCH */
+    .nb-workbench-section {
+      background: var(--white);
+      border-bottom: 2px solid var(--black);
+      padding: 64px 0;
+    }
+    .nb-section-label {
+      display: inline-block;
+      background: var(--yellow);
+      border: 2px solid var(--black);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .nb-workbench-grid {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      margin-top: 24px;
+    }
+    @media (max-width: 960px) { .nb-workbench-grid { grid-template-columns: 1fr; } }
+
+    .nb-rail {
+      background: var(--yellow);
+      border: 2px solid var(--black);
+      border-radius: 16px;
+      box-shadow: 8px 8px 0px 0px var(--black);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .nb-rail-title {
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+    .nb-slider-box {
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 4px 4px 0px 0px var(--black);
+    }
+    input[type="range"].nb-range { width: 100%; accent-color: var(--black); cursor: pointer; margin: 8px 0; }
+    .nb-cap-strip {
+      background: var(--charcoal);
+      color: var(--yellow);
+      border: 2px solid var(--black);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .nb-upload-box {
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 4px 4px 0px 0px var(--black);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .nb-file-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .nb-file-field input[type="file"] {
+      width: 100%;
+      font-size: 12px;
+      font-family: var(--font-body);
+      border: 2px solid var(--black);
+      border-radius: 8px;
+      padding: 6px;
+      background: var(--zinc);
+    }
+
+    .nb-main-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .nb-card {
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 16px;
+      box-shadow: 8px 8px 0px 0px var(--black);
+      padding: 22px;
+    }
+    .nb-card-sage { background: var(--sage); }
+    .nb-card-dark { background: var(--charcoal); color: var(--white); }
+
+    .nb-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+    @media (max-width: 720px) { .nb-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .nb-kpi {
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 12px;
+      box-shadow: 4px 4px 0px 0px var(--black);
+      padding: 12px 14px;
+    }
+    .nb-kpi.is-sage { background: var(--sage); }
+    .nb-kpi.is-yellow { background: var(--yellow); }
+    .nb-kpi.is-dark { background: var(--charcoal); color: var(--yellow); }
+    .nb-kpi-k { font-size: 11px; font-weight: 700; text-transform: uppercase; opacity: 0.85; }
+    .nb-kpi-v { font-family: var(--font-head); font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 4px; }
+
+    .nb-badge {
+      display: inline-block;
+      border: 2px solid var(--black);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .nb-badge-sage { background: var(--sage); color: var(--black); }
+    .nb-badge-yellow { background: var(--yellow); color: var(--black); }
+    .nb-badge-dark { background: var(--charcoal); color: var(--yellow); }
+    .nb-badge-white { background: var(--white); color: var(--black); }
+
+    .nb-table-wrap { overflow-x: auto; border: 2px solid var(--black); border-radius: 12px; margin-top: 12px; }
+    table.nb-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--white); }
+    .nb-table th {
+      background: var(--charcoal);
+      color: var(--yellow);
+      font-family: var(--font-head);
+      font-size: 12px;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid var(--black);
+      white-space: nowrap;
+    }
+    .nb-table td { padding: 10px 12px; border-bottom: 2px solid var(--black); color: var(--black); vertical-align: top; }
+    .nb-table tr:last-child td { border-bottom: none; }
+    .num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .mono { font-family: var(--font-mono); font-size: 12px; }
+
+    .nb-hash-bar {
+      background: var(--charcoal);
+      color: var(--sage);
+      border: 2px solid var(--black);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+      font-size: 12px;
+    }
+
+    .nb-offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+    @media (max-width: 820px) { .nb-offer-grid { grid-template-columns: 1fr; } }
+    .nb-offer {
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 12px;
+      box-shadow: 4px 4px 0px 0px var(--black);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .nb-offer:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px 0px var(--black); }
+    .nb-offer.selected { background: var(--yellow); box-shadow: 8px 8px 0px 0px var(--black); }
+    .nb-offer.ineligible { background: var(--zinc); opacity: 0.72; }
+
+    .nb-utr-box {
+      background: var(--sage);
+      border: 2px solid var(--black);
+      border-radius: 12px;
+      box-shadow: 4px 4px 0px 0px var(--black);
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    /* 5. Problem vs Solution */
+    .nb-pvs { background: var(--white); padding: 72px 0; border-bottom: 2px solid var(--black); }
+    .nb-pvs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; }
+    @media (max-width: 820px) { .nb-pvs-grid { grid-template-columns: 1fr; } }
+    .nb-prob-card { background: var(--zinc); border: 2px dashed #71717a; border-radius: 24px; padding: 32px; opacity: 0.78; }
+    .nb-sol-card { background: var(--yellow); border: 2px solid var(--black); border-radius: 24px; box-shadow: 8px 8px 0px 0px var(--black); padding: 32px; }
+    .nb-check-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 14px; font-weight: 700; font-size: 15px; }
+    .nb-check-list li { display: flex; align-items: flex-start; gap: 12px; }
+    .icon-mark { width: 24px; height: 24px; border: 2px solid var(--black); border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 800; font-size: 13px; }
+
+    /* 6. Feature Grid */
+    .nb-features { padding: 72px 0; border-bottom: 2px solid var(--black); }
+    .nb-feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+    @media (max-width: 820px) { .nb-feat-grid { grid-template-columns: 1fr; } }
+    .nb-feat-card { background: var(--white); border: 2px solid var(--black); border-radius: 16px; box-shadow: 4px 4px 0px 0px var(--black); padding: 26px; }
+    .nb-feat-icon { width: 64px; height: 64px; background: var(--sage); border: 2px solid var(--black); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; transition: background 0.2s ease; }
+    .nb-feat-card:hover .nb-feat-icon { background: var(--yellow); }
+
+    /* 7. How It Works */
+    .nb-how { background: var(--charcoal); color: var(--white); padding: 76px 0; border-bottom: 2px solid var(--black); }
+    .nb-steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 44px; }
+    .nb-steps::before { content: ""; position: absolute; top: 48px; left: 16%; right: 16%; height: 4px; background: var(--dark-card); z-index: 0; }
+    @media (max-width: 820px) { .nb-steps { grid-template-columns: 1fr; } .nb-steps::before { display: none; } }
+    .nb-step { position: relative; z-index: 1; text-align: center; padding: 0 12px; }
+    .nb-step-circle { width: 96px; height: 96px; border-radius: 50%; background: var(--charcoal); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-size: 32px; font-weight: 800; }
+    .ring-sage { border: 4px solid var(--sage); color: var(--sage); }
+    .ring-yellow { border: 4px solid var(--yellow); color: var(--yellow); }
+    .ring-white { border: 4px solid var(--white); color: var(--white); }
+
+    /* 8. Personas */
+    .nb-personas { background: var(--white); padding: 72px 0; border-bottom: 2px solid var(--black); }
+    .nb-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+    @media (max-width: 820px) { .nb-bento { grid-template-columns: 1fr; } }
+    .nb-bento-card { border: 2px solid var(--black); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .bento-sage { background: var(--sage); box-shadow: 4px 4px 0px 0px var(--black); }
+    .bento-yellow { background: var(--yellow); box-shadow: 8px 8px 0px 0px var(--black); }
+    .bento-dark { background: var(--dark-card); color: var(--white); box-shadow: 4px 4px 0px 0px var(--black); }
+
+    /* 9. Testimonials */
+    .nb-testi { background: var(--sage); padding: 72px 0; border-bottom: 2px solid var(--black); }
+    .nb-testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+    @media (max-width: 820px) { .nb-testi-grid { grid-template-columns: 1fr; } }
+    .nb-testi-card { background: var(--white); border: 2px solid var(--black); border-radius: 2px 24px 2px 24px; box-shadow: 4px 4px 0px 0px var(--black); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .nb-stars { color: var(--star); font-size: 18px; letter-spacing: 2px; }
+
+    /* 10. CTA & Footer */
+    .nb-cta-final { padding: 76px 0; text-align: center; border-bottom: 2px solid var(--black); }
+    .nb-footer { background: var(--charcoal); color: var(--sage); padding: 56px 0 40px; }
+    .nb-footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
+    @media (max-width: 820px) { .nb-footer-grid { grid-template-columns: 1fr 1fr; } }
+    .nb-social-row { display: flex; gap: 10px; margin-top: 14px; }
+    .nb-social-sq { width: 40px; height: 40px; background: var(--dark-card); border: 2px solid #52525b; border-radius: 8px; color: var(--white); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; text-decoration: none; transition: all 0.16s ease; }
+    .nb-social-sq:hover { background: var(--yellow); color: var(--black); border-color: var(--black); }
+    .toast-bar {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--charcoal);
+      color: var(--yellow);
+      border: 2px solid var(--black);
+      border-radius: 12px;
+      box-shadow: 4px 4px 0px 0px var(--black);
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 13px;
+      z-index: 200;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="toastBar" class="toast-bar"></div>
+
+  <!-- 1. Fixed Navigation -->
+  <nav class="nb-nav">
+    <div class="nb-nav-inner">
+      <a href="#top" class="nb-logo">
+        <span class="nb-logo-sq">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffe17c" aria-hidden="true">
+            <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+          </svg>
+        </span>
+        <span class="nb-logo-text">PAYTM OVERLORD</span>
+      </a>
+      <div class="nb-nav-links">
+        <a href="#workbench">Live Workbench</a>
+        <a href="#problem-solution">Problem vs Solution</a>
+        <a href="#features">Architecture</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="/gradio">Gradio Mode</a>
+      </div>
+      <a href="#workbench" class="nb-btn nb-btn-black" onclick="runPreset('kirana')">Launch Live Audit</a>
+    </div>
+  </nav>
+
+  <!-- 2. Hero Section -->
+  <section id="top" class="nb-hero dot-pattern">
+    <div class="container nb-hero-grid">
+      <div>
+        <span id="engineBadge" class="nb-pill">LIVE BACKEND · LOADING ENGINE STATUS...</span>
+        <h1>TURN VERIFIED <span class="nb-stroke">TRADE</span> INTO INSTANT CREDIT.</h1>
+        <p class="nb-hero-copy">
+          Autonomous 3-way reconciliation (PO + GRN + GST Invoice) inside Paytm for Business.
+          Block overbilling fraud before payout and unlock closed-loop NBFC credit repaid via daily Soundbox inflows.
+        </p>
+        <div class="nb-cta-row">
+          <a href="#workbench" class="nb-btn nb-btn-black-lg" onclick="runPreset('kirana')">Try Kirana ₹48K Match</a>
+          <a href="#workbench" class="nb-btn nb-btn-white" onclick="runPreset('electronics')">Test ₹12K Fraud Block</a>
+        </div>
+      </div>
+
+      <!-- Browser Mockup Dashboard -->
+      <div class="browser-mockup">
+        <div class="browser-bar">
+          <div class="browser-dots">
+            <span class="browser-dot" style="background:var(--dot-red);"></span>
+            <span class="browser-dot" style="background:var(--dot-yellow);"></span>
+            <span class="browser-dot" style="background:var(--dot-green);"></span>
+          </div>
+          <span class="browser-url">overlord.paytm.business/underwrite</span>
+        </div>
+        <div class="browser-body">
+          <div class="mock-card-sage">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;">Verified B2B Trade</div>
+            <div class="font-head" style="font-size:28px;margin-top:4px;">₹48,000</div>
+            <div style="font-size:12px;margin-top:4px;">100% PO = GRN = GST Match</div>
+          </div>
+          <div class="mock-card-dark">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--sage);">Overbilling Blocked</div>
+            <div class="font-head" style="font-size:28px;color:var(--yellow);margin-top:4px;">₹12,000</div>
+            <div style="font-size:12px;color:var(--sage);margin-top:4px;">18/20 GRN Short-Delivery</div>
+          </div>
+          <div class="mock-chart-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="font-head" style="font-size:14px;">7-DAY SOUNDBOX INFLOW VS 25% SAFE CAP</span>
+              <span class="nb-badge nb-badge-yellow">T+0 AUTO-SWEEP</span>
+            </div>
+            <div class="mock-bars">
+              <div class="mock-bar" style="height:62%;"></div>
+              <div class="mock-bar sage" style="height:76%;"></div>
+              <div class="mock-bar" style="height:54%;"></div>
+              <div class="mock-bar sage" style="height:88%;"></div>
+              <div class="mock-bar" style="height:71%;"></div>
+              <div class="mock-bar sage" style="height:94%;"></div>
+              <div class="mock-bar" style="height:82%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Social Proof Marquee -->
+  <div class="nb-marquee-wrap">
+    <div class="nb-marquee-track">
+      <span class="nb-marquee-item">POONAWALLA FINCORP</span>
+      <span class="nb-marquee-item">CREDIT SAISON INDIA</span>
+      <span class="nb-marquee-item">SMFG INDIA CREDIT</span>
+      <span class="nb-marquee-item">PAYTM SOUNDBOX</span>
+      <span class="nb-marquee-item">GSTN E-INVOICE</span>
+      <span class="nb-marquee-item">CLOSED-LOOP UPI</span>
+      <span class="nb-marquee-item">RBI MULTI-LENDER</span>
+      <span class="nb-marquee-item">POONAWALLA FINCORP</span>
+      <span class="nb-marquee-item">CREDIT SAISON INDIA</span>
+      <span class="nb-marquee-item">SMFG INDIA CREDIT</span>
+      <span class="nb-marquee-item">PAYTM SOUNDBOX</span>
+      <span class="nb-marquee-item">GSTN E-INVOICE</span>
+      <span class="nb-marquee-item">CLOSED-LOOP UPI</span>
+      <span class="nb-marquee-item">RBI MULTI-LENDER</span>
+    </div>
+  </div>
+
+  <!-- 4. LIVE END-TO-END WORKBENCH -->
+  <section id="workbench" class="nb-workbench-section">
+    <div class="container">
+      <span class="nb-section-label">END-TO-END LANGGRAPH + SQLITE WORKBENCH</span>
+      <h2 style="font-size:clamp(32px,4vw,48px);">3-Way Trade Audit &amp; Instant NBFC Underwriting</h2>
+
+      <div class="nb-workbench-grid">
+        <aside class="nb-rail">
+          <div>
+            <div class="nb-rail-title">1. One-Click Demo Presets</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button class="nb-btn nb-btn-black" style="width:100%;" onclick="runPreset('kirana')">
+                Load Kirana Clean Match (₹48,000)
+              </button>
+              <button class="nb-btn nb-btn-white" style="width:100%;" onclick="runPreset('electronics')">
+                Load Electronics Overbill (₹1,20,000)
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="nb-rail-title">2. Daily Soundbox Volume</div>
+            <div class="nb-slider-box">
+              <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px;">
+                <span>Daily QR Inflow</span>
+                <span id="qrValLabel" class="font-head" style="font-size:17px;">₹15,000</span>
+              </div>
+              <input id="qrSlider" class="nb-range" type="range" min="2000" max="50000" step="1000" value="15000" oninput="onSliderChange(this.value)" />
+              <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">
+                <span>₹2,000</span>
+                <span>₹50,000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="nb-cap-strip">
+            <span>25% Safe Daily Cap</span>
+            <span id="capLabel" class="font-head" style="font-size:17px;">₹3,750/day</span>
+          </div>
+
+          <div>
+            <div class="nb-rail-title">3. Upload Custom Docs (.json / .txt)</div>
+            <form id="uploadForm" class="nb-upload-box" onsubmit="runCustomUpload(event)">
+              <div class="nb-file-field">
+                <label for="poFile">Purchase Order (PO)</label>
+                <input id="poFile" type="file" accept=".json,.txt" required />
+              </div>
+              <div class="nb-file-field">
+                <label for="grnFile">Goods Receipt Note (GRN)</label>
+                <input id="grnFile" type="file" accept=".json,.txt" required />
+              </div>
+              <div class="nb-file-field">
+                <label for="invFile">Supplier GST Invoice</label>
+                <input id="invFile" type="file" accept=".json,.txt" required />
+              </div>
+              <button type="submit" class="nb-btn nb-btn-sage" style="width:100%;">
+                Run 3-Way Audit on Uploads
+              </button>
+            </form>
+          </div>
+
+          <button id="exportBtn" class="nb-btn nb-btn-white" style="width:100%;" onclick="exportBrief()">
+            Export NBFC Underwriting Brief (.md)
+          </button>
+        </aside>
+
+        <div class="nb-main-col">
+          <div id="auditPanel" class="nb-card">
+            <h3 style="font-size:22px;">Loading Paytm Overlord Pipeline...</h3>
+          </div>
+          <div id="creditPanel"></div>
+          <div id="ledgerPanel" class="nb-card nb-card-sage"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Problem vs Solution -->
+  <section id="problem-solution" class="nb-pvs">
+    <div class="container">
+      <span class="nb-section-label">WHY PAYTM OVERLORD</span>
+      <h2 style="font-size:clamp(32px,4vw,48px);">Closing the B2B Blind Spot</h2>
+      <div class="nb-pvs-grid">
+        <div class="nb-prob-card">
+          <span class="nb-badge nb-badge-white">THE OLD WAY</span>
+          <h3 style="font-size:28px;margin-top:14px;">Unsecured &amp; Blind to Stock</h3>
+          <ul class="nb-check-list">
+            <li><span class="icon-mark" style="background:var(--white);">✕</span> Paytm sees B2C QR inflows but has zero visibility into B2B supplier payables.</li>
+            <li><span class="icon-mark" style="background:var(--white);">✕</span> Short-deliveries &amp; inflated GST invoices slip through manual paper checks.</li>
+            <li><span class="icon-mark" style="background:var(--white);">✕</span> Cash-out merchant loans suffer high end-use diversion and NPA spikes.</li>
+            <li><span class="icon-mark" style="background:var(--white);">✕</span> Kiranas pay 24–36% informal distributor credit rates for 15-day stock.</li>
+          </ul>
+        </div>
+        <div class="nb-sol-card">
+          <span class="nb-badge nb-badge-dark">PAYTM OVERLORD</span>
+          <h3 style="font-size:28px;margin-top:14px;">Trade-Verified Just-in-Time Credit</h3>
+          <ul class="nb-check-list">
+            <li><span class="icon-mark" style="background:var(--black);color:var(--yellow);">✓</span> Autonomous 4-node LangGraph 3-way audit across PO, GRN, and GST Invoice.</li>
+            <li><span class="icon-mark" style="background:var(--black);color:var(--yellow);">✓</span> Instant CREDIT_BLOCKED alert with exact ₹ fraud prevented on any mismatch.</li>
+            <li><span class="icon-mark" style="background:var(--black);color:var(--yellow);">✓</span> SHA-256 Verified Trade Hash unlocks 3 asset-light RBI multi-lender NBFCs.</li>
+            <li><span class="icon-mark" style="background:var(--black);color:var(--yellow);">✓</span> Closed-loop direct-to-supplier UPI payout repaid via 25% Soundbox sweep.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Feature Grid -->
+  <section id="features" class="nb-features dot-pattern">
+    <div class="container">
+      <span class="nb-badge nb-badge-white">CORE ENGINE</span>
+      <h2 style="font-size:clamp(32px,4vw,48px);margin-top:10px;">Built for Zero-Failure Underwriting</h2>
+      <div class="nb-feat-grid">
+        <div class="nb-feat-card">
+          <div class="nb-feat-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3 style="font-size:24px;margin-bottom:10px;">3-Way Line Reconciliation</h3>
+          <p style="margin:0;">Compares every SKU, quantity, unit rate, and Indian GST slab across PO, GRN/Challan, and GST Invoice with Gemini + deterministic fallback.</p>
+        </div>
+        <div class="nb-feat-card">
+          <div class="nb-feat-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3 style="font-size:24px;margin-bottom:10px;">SHA-256 Verified Hash</h3>
+          <p style="margin:0;">Canonicalizes all 3 matched trade documents into a tamper-evident 64-char cryptographic proof sent directly to partner NBFC risk engines.</p>
+        </div>
+        <div class="nb-feat-card">
+          <div class="nb-feat-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3 style="font-size:24px;margin-bottom:10px;">25% Soundbox Safe Cap</h3>
+          <p style="margin:0;">Dynamically ranks Poonawalla Fincorp, Credit Saison, and SMFG India Credit so daily auto-deductions never exceed 25% of QR volume.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. How It Works -->
+  <section id="how-it-works" class="nb-how">
+    <div class="container">
+      <span class="nb-badge nb-badge-yellow">LANGGRAPH PIPELINE</span>
+      <h2 style="font-size:clamp(32px,4vw,48px);color:var(--white);margin-top:12px;">How Overlord Works in 3 Steps</h2>
+      <div class="nb-steps">
+        <div class="nb-step">
+          <div class="nb-step-circle ring-sage">01</div>
+          <h3 style="font-size:22px;margin-bottom:8px;">Extract &amp; Verify Docs</h3>
+          <p style="color:var(--sage);margin:0;">Ingests PO, GRN/Challan, and GST Invoice via Gemini API or zero-failure deterministic parser.</p>
+        </div>
+        <div class="nb-step">
+          <div class="nb-step-circle ring-yellow">02</div>
+          <h3 style="font-size:22px;margin-bottom:8px;">Block Fraud or Hash</h3>
+          <p style="color:var(--sage);margin:0;">Flags quantity short-deliveries immediately or mints a SHA-256 Verified Trade Hash on 100% match.</p>
+        </div>
+        <div class="nb-step">
+          <div class="nb-step-circle ring-white">03</div>
+          <h3 style="font-size:22px;margin-bottom:8px;">Closed-Loop Payout</h3>
+          <p style="color:var(--sage);margin:0;">Disburses straight to supplier UPI with instant UTR and sweeps repayments from daily Soundbox settlements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Personas -->
+  <section class="nb-personas">
+    <div class="container">
+      <span class="nb-section-label">SEGMENTS UNLOCKED</span>
+      <h2 style="font-size:clamp(32px,4vw,48px);">Growing Paytm's Credit Book</h2>
+      <div class="nb-bento">
+        <div class="nb-bento-card bento-sage">
+          <span class="nb-badge nb-badge-white" style="align-self:flex-start;">KIRANA &amp; FMCG</span>
+          <h3 style="font-size:26px;">Weekly Restock Liquidity</h3>
+          <p style="margin:0;">Thin-file neighbourhood stores finance ₹48K wholesale oil, atta, and FMCG bills over 15–45 days with zero collateral.</p>
+        </div>
+        <div class="nb-bento-card bento-yellow">
+          <span class="nb-badge nb-badge-white" style="align-self:flex-start;">ELECTRONICS &amp; SP ROAD</span>
+          <h3 style="font-size:26px;">Zero Short-Delivery Loss</h3>
+          <p style="margin:0;">High-ticket mobile accessory dealers catch 2-box courier shortages before paying suppliers—saving ₹12,000+ per dispute.</p>
+        </div>
+        <div class="nb-bento-card bento-dark">
+          <span class="nb-badge nb-badge-white" style="align-self:flex-start;">PARTNER NBFCS</span>
+          <h3 style="font-size:26px;color:var(--yellow);">Asset-Light Low-NPA Book</h3>
+          <p style="margin:0;color:var(--sage);">Poonawalla, Credit Saison &amp; SMFG underwrite verified B2B inventory with zero cash-out diversion and T+0 Soundbox recovery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Testimonials -->
+  <section class="nb-testi">
+    <div class="container">
+      <span class="nb-badge nb-badge-white">BENGALURU MSME PILOT SCENARIOS</span>
+      <h2 style="font-size:clamp(32px,4vw,48px);margin-top:10px;">Built for Real Indian Trade</h2>
+      <div class="nb-testi-grid">
+        <div class="nb-testi-card">
+          <div>
+            <div class="nb-stars">★★★★★</div>
+            <p style="margin:12px 0 0;font-weight:700;">"Our ₹48,000 Metro Wholesale FMCG bill was verified in seconds and settled straight to the distributor UPI—zero paperwork."</p>
+          </div>
+          <div style="font-size:13px;"><strong>Ramesh Gowda</strong> · Sri Lakshmi Super Mart, Mathikere</div>
+        </div>
+        <div class="nb-testi-card">
+          <div>
+            <div class="nb-stars">★★★★★</div>
+            <p style="margin:12px 0 0;font-weight:700;">"Overlord caught 2 missing charger boxes on a ₹1.2L SP Road invoice and blocked ₹12,000 before disbursement."</p>
+          </div>
+          <div style="font-size:13px;"><strong>Karthik Nair</strong> · Namma Gadget Hub, SP Road</div>
+        </div>
+        <div class="nb-testi-card">
+          <div>
+            <div class="nb-stars">★★★★★</div>
+            <p style="margin:12px 0 0;font-weight:700;">"A SHA-256 verified PO+GRN+GST packet plus a 25% Soundbox sweep cap solves our two biggest MSME credit risks."</p>
+          </div>
+          <div style="font-size:13px;"><strong>Track 3 Underwriting Brief</strong> · Multi-Lender NBFC Desk</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Final CTA & Footer -->
+  <section class="nb-cta-final dot-pattern">
+    <div class="container">
+      <h2 style="font-size:clamp(36px,5vw,60px);margin-bottom:20px;">Ready to Grow Paytm's Credit Book?</h2>
+      <a href="#workbench" class="nb-btn nb-btn-black-lg" onclick="runPreset('kirana')">Run Live 3-Way Audit Now</a>
+    </div>
+  </section>
+
+  <footer class="nb-footer">
+    <div class="container nb-footer-grid">
+      <div>
+        <div class="font-head" style="font-size:22px;color:var(--yellow);">PAYTM OVERLORD</div>
+        <p style="font-size:13px;margin:10px 0 0;">Trade-Verified Just-in-Time Merchant Credit for Paytm Fintech Hackathon (Bengaluru) — Track 3.</p>
+        <div class="nb-social-row">
+          <a href="#workbench" class="nb-social-sq" title="Live Workbench">UI</a>
+          <a href="/gradio" class="nb-social-sq" title="Gradio Interface">GR</a>
+          <a href="/docs" class="nb-social-sq" title="OpenAPI Docs">API</a>
+        </div>
+      </div>
+      <div>
+        <div class="font-head" style="color:var(--white);margin-bottom:10px;">MODULES</div>
+        <div style="display:grid;gap:6px;font-size:13px;">
+          <span>agent/graph.py</span>
+          <span>agent/credit_engine.py</span>
+          <span>app.py (FastAPI + Gradio)</span>
+        </div>
+      </div>
+      <div>
+        <div class="font-head" style="color:var(--white);margin-bottom:10px;">PARTNER NBFCS</div>
+        <div style="display:grid;gap:6px;font-size:13px;">
+          <span>Poonawalla Fincorp</span>
+          <span>Credit Saison India</span>
+          <span>SMFG India Credit</span>
+        </div>
+      </div>
+      <div>
+        <div class="font-head" style="color:var(--white);margin-bottom:10px;">COMPLIANCE</div>
+        <div style="display:grid;gap:6px;font-size:13px;">
+          <span>Asset-Light Neutral</span>
+          <span>Closed-Loop UPI</span>
+          <span>SQLite Audit Ledger</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentState = null;
+    let selectedLenderId = null;
+    let lastDisbursement = null;
+    let dailyQr = 15000;
+    let sliderTimer = null;
+
+    const inr = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function showToast(msg) {
+      const t = document.getElementById('toastBar');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+
+    async function loadHealth() {
+      try {
+        const res = await fetch('/api/health');
+        const data = await res.json();
+        const badge = document.getElementById('engineBadge');
+        badge.textContent = data.gemini_configured
+          ? 'LIVE: GEMINI 2.5 FLASH + LANGGRAPH ENGINE'
+          : 'LIVE: ZERO-FAILURE DEMO MODE · TRACK 3 CREDIT';
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function runPreset(preset) {
+      lastDisbursement = null;
+      showToast(`Running 4-node LangGraph audit (${preset})...`);
+      const res = await fetch('/api/run-preset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ preset, daily_qr_volume: dailyQr })
+      });
+      if (!res.ok) {
+        showToast('Error running preset audit.');
+        return;
+      }
+      currentState = await res.json();
+      selectedLenderId = currentState.nbfc_result?.offers?.[0]?.lender_id || null;
+      renderAll();
+      await loadLedger();
+      showToast(currentState.reconciliation_status === 'APPROVED'
+        ? '100% 3-Way Match! Partner NBFC offers unlocked.'
+        : `Fraud Blocked! ₹${Number(currentState.fraud_prevented_amount).toLocaleString('en-IN')} saved.`);
+    }
+
+    async function runCustomUpload(event) {
+      event.preventDefault();
+      const po = document.getElementById('poFile').files[0];
+      const grn = document.getElementById('grnFile').files[0];
+      const inv = document.getElementById('invFile').files[0];
+      if (!po || !grn || !inv) {
+        showToast('Please select all 3 files (PO, GRN, GST Invoice).');
+        return;
+      }
+      lastDisbursement = null;
+      const fd = new FormData();
+      fd.append('po_file', po);
+      fd.append('grn_file', grn);
+      fd.append('invoice_file', inv);
+      fd.append('daily_qr_volume', String(dailyQr));
+
+      showToast('Auditing uploaded trade packet via LangGraph...');
+      const res = await fetch('/api/run-upload', { method: 'POST', body: fd });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        showToast(err.detail || 'Upload audit failed.');
+        return;
+      }
+      currentState = await res.json();
+      selectedLenderId = currentState.nbfc_result?.offers?.[0]?.lender_id || null;
+      renderAll();
+      await loadLedger();
+      showToast(`Custom 3-Way Audit Complete: ${currentState.reconciliation_status}`);
+    }
+
+    function onSliderChange(val) {
+      dailyQr = Number(val);
+      document.getElementById('qrValLabel').textContent = '₹' + dailyQr.toLocaleString('en-IN');
+      document.getElementById('capLabel').textContent = '₹' + (dailyQr * 0.25).toLocaleString('en-IN') + '/day';
+      if (!currentState) return;
+      currentState.daily_qr_volume = dailyQr;
+      lastDisbursement = null;
+
+      clearTimeout(sliderTimer);
+      sliderTimer = setTimeout(async () => {
+        if (currentState.reconciliation_status === 'APPROVED') {
+          const res = await fetch('/api/recalculate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ verified_amount: currentState.verified_amount, daily_qr_volume: dailyQr })
+          });
+          if (res.ok) {
+            currentState.nbfc_result = await res.json();
+            selectedLenderId = currentState.nbfc_result.offers[0].lender_id;
+          }
+        }
+        renderAll();
+      }, 90);
+    }
+
+    function selectOffer(lenderId) {
+      selectedLenderId = lenderId;
+      lastDisbursement = null;
+      renderCreditPanel();
+    }
+
+    async function disburseNow() {
+      if (!currentState || currentState.reconciliation_status !== 'APPROVED') return;
+      const res = await fetch('/api/disburse', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ledger_record_id: currentState.ledger_record_id,
+          verified_trade_hash: currentState.verified_trade_hash,
+          selected_lender_id: selectedLenderId,
+          verified_amount: currentState.verified_amount,
+          daily_qr_volume: dailyQr,
+          supplier: currentState.invoice_doc?.supplier || {},
+          merchant: currentState.po_doc?.merchant || {}
+        })
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        showToast(err.detail || 'Disbursement blocked by 25% safe cap.');
+        return;
+      }
+      lastDisbursement = await res.json();
+      renderCreditPanel();
+      await loadLedger();
+      showToast(`Closed-Loop UTR Confirmed: ${lastDisbursement.utr_id}`);
+    }
+
+    async function exportBrief() {
+      if (!currentState) {
+        showToast('Run an audit first before exporting the brief.');
+        return;
+      }
+      const res = await fetch('/api/export-brief', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ state: currentState, disbursement: lastDisbursement })
+      });
+      if (!res.ok) {
+        showToast('Failed to export underwriting brief.');
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'overlord_underwriting_brief.md';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded overlord_underwriting_brief.md');
+    }
+
+    async function loadLedger() {
+      const res = await fetch('/api/ledger');
+      if (!res.ok) return;
+      const entries = await res.json();
+      const rows = entries.map((e) => `
+        <tr>
+          <td class="mono">#${e.id}</td>
+          <td><strong>${e.merchant_name}</strong></td>
+          <td class="mono">${e.invoice_number || 'N/A'}</td>
+          <td><span class="nb-badge ${e.reconciliation_status === 'APPROVED' ? 'nb-badge-sage' : 'nb-badge-dark'}">${e.reconciliation_status}</span></td>
+          <td class="num">${inr(e.verified_amount)}</td>
+          <td class="num"><strong>${inr(e.fraud_prevented_amount)}</strong></td>
+          <td class="mono" style="white-space:nowrap;">${e.disbursement_utr || '—'}</td>
+        </tr>`).join('');
+
+      document.getElementById('ledgerPanel').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h3 style="font-size:20px;">Live SQLite Audit &amp; Underwriting Ledger</h3>
+          <span class="mono" style="font-weight:700;">data/overlord_ledger.db (${entries.length} recent)</span>
+        </div>
+        <div class="nb-table-wrap">
+          <table class="nb-table">
+            <thead><tr><th>ID</th><th>Merchant</th><th>Invoice</th><th>Audit</th><th class="num">Verified</th><th class="num">Blocked</th><th>UTR</th></tr></thead>
+            <tbody>${rows || '<tr><td colspan="7">No ledger records yet.</td></tr>'}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function renderAuditPanel() {
+      if (!currentState) return;
+      const st = currentState;
+      const merchant = st.po_doc?.merchant?.name || 'Paytm Merchant';
+      const supplier = st.invoice_doc?.supplier?.name || 'Supplier';
+      const poNo = st.po_doc?.doc_number || 'N/A';
+      const grnNo = st.grn_doc?.doc_number || 'N/A';
+      const invNo = st.invoice_doc?.doc_number || 'N/A';
+      const badge = st.reconciliation_status === 'APPROVED'
+        ? '<span class="nb-badge nb-badge-sage">100% 3-WAY MATCH</span>'
+        : '<span class="nb-badge nb-badge-dark">MISMATCH FLAGGED</span>';
+
+      const rows = (st.line_audit || []).map((it) => `
+        <tr>
+          <td><strong>${it.description}</strong><div class="mono">${it.sku}</div></td>
+          <td class="num">${it.po_qty}</td>
+          <td class="num"><strong>${it.grn_qty}</strong></td>
+          <td class="num">${it.inv_qty}</td>
+          <td class="num">${inr(it.inv_unit_price)}</td>
+          <td class="num">${Number(it.gst_rate_pct).toFixed(0)}%</td>
+          <td class="num">${inr(it.invoiced_total)}</td>
+          <td class="num"><strong>${inr(it.variance_inr)}</strong></td>
+          <td><span class="nb-badge ${it.status === 'MATCHED' ? 'nb-badge-sage' : 'nb-badge-dark'}">${it.status}</span></td>
+        </tr>`).join('');
+
+      document.getElementById('auditPanel').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h3 style="font-size:22px;">3-Way Reconciliation Audit <span class="mono" style="font-size:13px;">(#${st.ledger_record_id})</span></h3>
+            <div style="font-size:13px;margin-top:2px;">${merchant} ← ${supplier} · <span class="mono">${poNo} / ${grnNo} / ${invNo}</span></div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="nb-badge nb-badge-white">${st.extraction_mode === 'gemini' ? 'GEMINI AI' : 'DETERMINISTIC'}</span>
+            ${badge}
+          </div>
+        </div>
+        <div class="nb-kpi-grid">
+          <div class="nb-kpi"><div class="nb-kpi-k">Invoiced</div><div class="nb-kpi-v">${inr(st.invoiced_amount)}</div></div>
+          <div class="nb-kpi is-sage"><div class="nb-kpi-k">GRN Verified</div><div class="nb-kpi-v">${inr(st.verified_amount)}</div></div>
+          <div class="nb-kpi ${st.fraud_prevented_amount > 0 ? 'is-dark' : ''}"><div class="nb-kpi-k">Fraud Blocked</div><div class="nb-kpi-v">${inr(st.fraud_prevented_amount)}</div></div>
+          <div class="nb-kpi is-yellow"><div class="nb-kpi-k">25% Safe Cap</div><div class="nb-kpi-v">${inr(dailyQr * 0.25)}</div></div>
+        </div>
+        <p style="margin:0;font-size:14px;">${st.audit_summary}</p>
+        <div class="nb-table-wrap">
+          <table class="nb-table">
+            <thead>
+              <tr><th>Line Item / SKU</th><th class="num">PO</th><th class="num">GRN</th><th class="num">Inv</th><th class="num">Rate</th><th class="num">GST</th><th class="num">Invoiced</th><th class="num">Variance</th><th>Status</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function renderCreditPanel() {
+      if (!currentState) return;
+      const st = currentState;
+      const el = document.getElementById('creditPanel');
+
+      if (st.reconciliation_status === 'APPROVED' && st.nbfc_result) {
+        const nbfc = st.nbfc_result;
+        const chosen = nbfc.offers.find((o) => o.lender_id === selectedLenderId) || nbfc.offers[0];
+
+        const cards = nbfc.offers.map((o) => `
+          <div class="nb-offer ${chosen.lender_id === o.lender_id ? 'selected' : ''} ${!o.within_safe_cap ? 'ineligible' : ''}" onclick="selectOffer('${o.lender_id}')">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                <div>
+                  <div class="font-head" style="font-size:17px;">#${o.rank} ${o.lender_name}</div>
+                  <div style="font-size:12px;">${o.product_name}</div>
+                </div>
+                <span class="nb-badge ${o.within_safe_cap ? 'nb-badge-sage' : 'nb-badge-dark'}">${o.recommended ? 'TOP PICK' : (o.within_safe_cap ? 'PRE-APPROVED' : 'OVER CAP')}</span>
+              </div>
+              <div style="margin:12px 0;padding:10px 0;border-top:2px solid #000;border-bottom:2px solid #000;">
+                <div class="font-head" style="font-size:24px;font-variant-numeric:tabular-nums;">${inr(o.daily_soundbox_deduction)}<span style="font-size:12px;font-family:var(--font-body);">/day</span></div>
+                <div style="font-size:12px;font-weight:700;">${Number(o.qr_utilization_pct).toFixed(1)}% of Daily Soundbox</div>
+              </div>
+            </div>
+            <div style="font-size:12px;display:grid;gap:4px;">
+              <div style="display:flex;justify-content:space-between;"><span>Tenure</span><strong>${o.tenure_days} Days</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Fee (${o.processing_fee_pct}%)</span><strong>${inr(o.processing_fee)}</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Interest (${o.annual_interest_rate_pct}%)</span><strong>${inr(o.interest_amount)}</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Total Repayable</span><strong>${inr(o.total_repayable)}</strong></div>
+            </div>
+          </div>`).join('');
+
+        const guardrail = nbfc.eligible_offer_count === 0
+          ? `<div style="background:var(--yellow);border:2px solid #000;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px;margin-bottom:10px;">AFFORDABILITY GUARDRAIL: At ${inr(dailyQr)}/day Soundbox volume (25% cap = ${inr(nbfc.safe_daily_deduction_cap)}/day), max safe 45-day principal is ${inr(nbfc.max_safe_principal_45d)}. Increase volume or co-pay difference.</div>`
+          : '';
+
+        const receiptHtml = lastDisbursement ? `
+          <div class="nb-utr-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <strong class="font-head" style="font-size:18px;">CLOSED-LOOP DISBURSEMENT CONFIRMED</strong>
+              <span class="nb-badge nb-badge-dark mono">UTR ${lastDisbursement.utr_id}</span>
+            </div>
+            <div style="margin-top:8px;font-size:13px;font-weight:700;">
+              Paid ${inr(lastDisbursement.disbursed_amount)} directly to <span class="mono">${lastDisbursement.supplier_upi}</span> via ${lastDisbursement.lender_name} · Auto-Sweep: ${inr(lastDisbursement.daily_soundbox_deduction)}/day × ${lastDisbursement.tenure_days} days (${lastDisbursement.timestamp_ist}).
+            </div>
+          </div>` : '';
+
+        el.innerHTML = `
+          <div class="nb-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <h3 style="font-size:22px;">Partner NBFC Credit Offers (${nbfc.eligible_offer_count}/${nbfc.offers.length} Eligible)</h3>
+              <span class="nb-badge nb-badge-yellow">RBI MULTI-LENDER NEUTRAL</span>
+            </div>
+            <div class="nb-hash-bar">
+              <strong style="color:var(--yellow);">SHA-256 VERIFIED TRADE HASH</strong>
+              <span class="mono">${st.verified_trade_hash}</span>
+            </div>
+            ${guardrail}
+            <div class="nb-offer-grid">${cards}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px;padding-top:16px;border-top:2px solid #000;">
+              <div style="font-size:13px;font-weight:700;">Selected: #${chosen.rank} ${chosen.lender_name} (${chosen.tenure_days}D · ${inr(chosen.daily_soundbox_deduction)}/day)</div>
+              <button class="nb-btn nb-btn-black" ${chosen.within_safe_cap ? '' : 'disabled'} onclick="disburseNow()">
+                Disburse Directly to Supplier via Paytm Credit
+              </button>
+            </div>
+            ${receiptHtml}
+          </div>`;
+      } else {
+        const rep = st.fraud_savings_report || {};
+        const discList = (rep.discrepancies || []).map((d) => `<li><strong>${d.sku}</strong> — ${(d.reasons || []).join('; ')} (${inr(d.variance_inr)})</li>`).join('');
+        el.innerHTML = `
+          <div class="nb-card nb-card-dark">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <h3 style="font-size:24px;color:var(--yellow);">CREDIT HELD — ${inr(rep.fraud_prevented_amount || st.fraud_prevented_amount)} FRAUD PREVENTED</h3>
+              <span class="nb-badge nb-badge-yellow">CREDIT_BLOCKED</span>
+            </div>
+            <ul style="color:var(--sage);margin:12px 0 14px 18px;font-size:14px;">${discList}</ul>
+            <div style="background:var(--yellow);color:var(--black);border:2px solid var(--black);border-radius:12px;padding:14px;font-weight:700;font-size:13px;">
+              RECOMMENDED ACTION: ${rep.recommended_action || 'Hold disbursement until revised GST invoice matches physical GRN.'}
+            </div>
+          </div>`;
+      }
+    }
+
+    function renderAll() {
+      renderAuditPanel();
+      renderCreditPanel();
+    }
+
+    // Boot live end-to-end
+    (async () => {
+      await loadHealth();
+      await runPreset('kirana');
+    })();
+  </script>
+</body>
+</html>
