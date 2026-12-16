@@ -33,7 +33,11 @@ from agent.credit_engine import (
 load_dotenv()
 
 IST = timezone(timedelta(hours=5, minutes=30))
-DEFAULT_DB_PATH = os.getenv("OVERLORD_DB_PATH", "data/overlord_ledger.db")
+# Vercel's filesystem is read-only except /tmp (ledger is ephemeral there).
+DEFAULT_DB_PATH = os.getenv(
+    "OVERLORD_DB_PATH",
+    "/tmp/overlord_ledger.db" if os.getenv("VERCEL") else "data/overlord_ledger.db",
+)
 PRICE_TOLERANCE_INR = 1.00  # CGST Sec 170 rounding tolerance
 
 

@@ -1,0 +1,8 @@
+.env
+tests/
+data/
+.venv/
+__pycache__/
+.pytest_cache/
+Dockerfile
+pytest.ini
