@@ -1,0 +1,13 @@
+# Secrets & local env
+.env
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Runtime SQLite ledger
+data/*.db
+data/*.db-journal
