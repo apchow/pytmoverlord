@@ -44,6 +44,7 @@ from agent.graph import (
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_INDEX = BASE_DIR / "static" / "index.html"
+MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 KIRANA_DIR = BASE_DIR / "samples" / "kirana_clean"
 ELECTRONICS_DIR = BASE_DIR / "samples" / "electronics_mismatch"
 
@@ -149,10 +150,19 @@ def create_fastapi_app() -> FastAPI:
         invoice_file: UploadFile = File(...),
         daily_qr_volume: float = Form(15000.0),
     ):
+        raw_files: dict[str, bytes] = {}
+        for label, upload in (("PO", po_file), ("GRN", grn_file), ("invoice", invoice_file)):
+            data = await upload.read(MAX_UPLOAD_BYTES + 1)
+            if len(data) > MAX_UPLOAD_BYTES:
+                raise HTTPException(
+                    status_code=413,
+                    detail=f"Uploaded {label} file exceeds 2 MB limit.",
+                )
+            raw_files[label] = data
         try:
-            po_text = (await po_file.read()).decode("utf-8")
-            grn_text = (await grn_file.read()).decode("utf-8")
-            inv_text = (await invoice_file.read()).decode("utf-8")
+            po_text = raw_files["PO"].decode("utf-8")
+            grn_text = raw_files["GRN"].decode("utf-8")
+            inv_text = raw_files["invoice"].decode("utf-8")
         except UnicodeDecodeError as exc:
             raise HTTPException(status_code=400, detail="Uploaded files must be UTF-8 JSON or TXT.") from exc
 

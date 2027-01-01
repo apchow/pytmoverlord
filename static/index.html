@@ -900,6 +900,12 @@
       t._timer = setTimeout(() => { t.style.display = 'none'; }, 3000);
     }
 
+    function escHtml(v) {
+      return String(v ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
     async function loadHealth() {
       try {
         const res = await fetch('/api/health');
@@ -1051,13 +1057,13 @@
       const entries = await res.json();
       const rows = entries.map((e) => `
         <tr>
-          <td class="mono">#${e.id}</td>
-          <td><strong>${e.merchant_name}</strong></td>
-          <td class="mono">${e.invoice_number || 'N/A'}</td>
-          <td><span class="nb-badge ${e.reconciliation_status === 'APPROVED' ? 'nb-badge-sage' : 'nb-badge-dark'}">${e.reconciliation_status}</span></td>
+          <td class="mono">#${escHtml(e.id)}</td>
+          <td><strong>${escHtml(e.merchant_name)}</strong></td>
+          <td class="mono">${escHtml(e.invoice_number || 'N/A')}</td>
+          <td><span class="nb-badge ${e.reconciliation_status === 'APPROVED' ? 'nb-badge-sage' : 'nb-badge-dark'}">${escHtml(e.reconciliation_status)}</span></td>
           <td class="num">${inr(e.verified_amount)}</td>
           <td class="num"><strong>${inr(e.fraud_prevented_amount)}</strong></td>
-          <td class="mono" style="white-space:nowrap;">${e.disbursement_utr || '—'}</td>
+          <td class="mono" style="white-space:nowrap;">${escHtml(e.disbursement_utr || '—')}</td>
         </tr>`).join('');
 
       document.getElementById('ledgerPanel').innerHTML = `
@@ -1087,22 +1093,22 @@
 
       const rows = (st.line_audit || []).map((it) => `
         <tr>
-          <td><strong>${it.description}</strong><div class="mono">${it.sku}</div></td>
-          <td class="num">${it.po_qty}</td>
-          <td class="num"><strong>${it.grn_qty}</strong></td>
-          <td class="num">${it.inv_qty}</td>
+          <td><strong>${escHtml(it.description)}</strong><div class="mono">${escHtml(it.sku)}</div></td>
+          <td class="num">${escHtml(it.po_qty)}</td>
+          <td class="num"><strong>${escHtml(it.grn_qty)}</strong></td>
+          <td class="num">${escHtml(it.inv_qty)}</td>
           <td class="num">${inr(it.inv_unit_price)}</td>
           <td class="num">${Number(it.gst_rate_pct).toFixed(0)}%</td>
           <td class="num">${inr(it.invoiced_total)}</td>
           <td class="num"><strong>${inr(it.variance_inr)}</strong></td>
-          <td><span class="nb-badge ${it.status === 'MATCHED' ? 'nb-badge-sage' : 'nb-badge-dark'}">${it.status}</span></td>
+          <td><span class="nb-badge ${it.status === 'MATCHED' ? 'nb-badge-sage' : 'nb-badge-dark'}">${escHtml(it.status)}</span></td>
         </tr>`).join('');
 
       document.getElementById('auditPanel').innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
           <div>
-            <h3 style="font-size:22px;">3-Way Reconciliation Audit <span class="mono" style="font-size:13px;">(#${st.ledger_record_id})</span></h3>
-            <div style="font-size:13px;margin-top:2px;">${merchant} ← ${supplier} · <span class="mono">${poNo} / ${grnNo} / ${invNo}</span></div>
+            <h3 style="font-size:22px;">3-Way Reconciliation Audit <span class="mono" style="font-size:13px;">(#${escHtml(st.ledger_record_id)})</span></h3>
+            <div style="font-size:13px;margin-top:2px;">${escHtml(merchant)} ← ${escHtml(supplier)} · <span class="mono">${escHtml(poNo)} / ${escHtml(grnNo)} / ${escHtml(invNo)}</span></div>
           </div>
           <div style="display:flex;gap:6px;align-items:center;">
             <span class="nb-badge nb-badge-white">${st.extraction_mode === 'gemini' ? 'GEMINI AI' : 'DETERMINISTIC'}</span>
@@ -1115,7 +1121,7 @@
           <div class="nb-kpi ${st.fraud_prevented_amount > 0 ? 'is-dark' : ''}"><div class="nb-kpi-k">Fraud Blocked</div><div class="nb-kpi-v">${inr(st.fraud_prevented_amount)}</div></div>
           <div class="nb-kpi is-yellow"><div class="nb-kpi-k">25% Safe Cap</div><div class="nb-kpi-v">${inr(dailyQr * 0.25)}</div></div>
         </div>
-        <p style="margin:0;font-size:14px;">${st.audit_summary}</p>
+        <p style="margin:0;font-size:14px;">${escHtml(st.audit_summary)}</p>
         <div class="nb-table-wrap">
           <table class="nb-table">
             <thead>
@@ -1136,12 +1142,12 @@
         const chosen = nbfc.offers.find((o) => o.lender_id === selectedLenderId) || nbfc.offers[0];
 
         const cards = nbfc.offers.map((o) => `
-          <div class="nb-offer ${chosen.lender_id === o.lender_id ? 'selected' : ''} ${!o.within_safe_cap ? 'ineligible' : ''}" onclick="selectOffer('${o.lender_id}')">
+          <div class="nb-offer ${chosen.lender_id === o.lender_id ? 'selected' : ''} ${!o.within_safe_cap ? 'ineligible' : ''}" data-lender-id="${escHtml(o.lender_id)}">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
                 <div>
-                  <div class="font-head" style="font-size:17px;">#${o.rank} ${o.lender_name}</div>
-                  <div style="font-size:12px;">${o.product_name}</div>
+                  <div class="font-head" style="font-size:17px;">#${escHtml(o.rank)} ${escHtml(o.lender_name)}</div>
+                  <div style="font-size:12px;">${escHtml(o.product_name)}</div>
                 </div>
                 <span class="nb-badge ${o.within_safe_cap ? 'nb-badge-sage' : 'nb-badge-dark'}">${o.recommended ? 'TOP PICK' : (o.within_safe_cap ? 'PRE-APPROVED' : 'OVER CAP')}</span>
               </div>
@@ -1151,9 +1157,9 @@
               </div>
             </div>
             <div style="font-size:12px;display:grid;gap:4px;">
-              <div style="display:flex;justify-content:space-between;"><span>Tenure</span><strong>${o.tenure_days} Days</strong></div>
-              <div style="display:flex;justify-content:space-between;"><span>Fee (${o.processing_fee_pct}%)</span><strong>${inr(o.processing_fee)}</strong></div>
-              <div style="display:flex;justify-content:space-between;"><span>Interest (${o.annual_interest_rate_pct}%)</span><strong>${inr(o.interest_amount)}</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Tenure</span><strong>${escHtml(o.tenure_days)} Days</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Fee (${escHtml(o.processing_fee_pct)}%)</span><strong>${inr(o.processing_fee)}</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Interest (${escHtml(o.annual_interest_rate_pct)}%)</span><strong>${inr(o.interest_amount)}</strong></div>
               <div style="display:flex;justify-content:space-between;"><span>Total Repayable</span><strong>${inr(o.total_repayable)}</strong></div>
             </div>
           </div>`).join('');
@@ -1166,27 +1172,27 @@
           <div class="nb-utr-box">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <strong class="font-head" style="font-size:18px;">CLOSED-LOOP DISBURSEMENT CONFIRMED</strong>
-              <span class="nb-badge nb-badge-dark mono">UTR ${lastDisbursement.utr_id}</span>
+              <span class="nb-badge nb-badge-dark mono">UTR ${escHtml(lastDisbursement.utr_id)}</span>
             </div>
             <div style="margin-top:8px;font-size:13px;font-weight:700;">
-              Paid ${inr(lastDisbursement.disbursed_amount)} directly to <span class="mono">${lastDisbursement.supplier_upi}</span> via ${lastDisbursement.lender_name} · Auto-Sweep: ${inr(lastDisbursement.daily_soundbox_deduction)}/day × ${lastDisbursement.tenure_days} days (${lastDisbursement.timestamp_ist}).
+              Paid ${inr(lastDisbursement.disbursed_amount)} directly to <span class="mono">${escHtml(lastDisbursement.supplier_upi)}</span> via ${escHtml(lastDisbursement.lender_name)} · Auto-Sweep: ${inr(lastDisbursement.daily_soundbox_deduction)}/day × ${escHtml(lastDisbursement.tenure_days)} days (${escHtml(lastDisbursement.timestamp_ist)}).
             </div>
           </div>` : '';
 
         el.innerHTML = `
           <div class="nb-card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-              <h3 style="font-size:22px;">Partner NBFC Credit Offers (${nbfc.eligible_offer_count}/${nbfc.offers.length} Eligible)</h3>
+              <h3 style="font-size:22px;">Partner NBFC Credit Offers (${escHtml(nbfc.eligible_offer_count)}/${escHtml(nbfc.offers.length)} Eligible)</h3>
               <span class="nb-badge nb-badge-yellow">RBI MULTI-LENDER NEUTRAL</span>
             </div>
             <div class="nb-hash-bar">
               <strong style="color:var(--yellow);">SHA-256 VERIFIED TRADE HASH</strong>
-              <span class="mono">${st.verified_trade_hash}</span>
+              <span class="mono">${escHtml(st.verified_trade_hash)}</span>
             </div>
             ${guardrail}
             <div class="nb-offer-grid">${cards}</div>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px;padding-top:16px;border-top:2px solid #000;">
-              <div style="font-size:13px;font-weight:700;">Selected: #${chosen.rank} ${chosen.lender_name} (${chosen.tenure_days}D · ${inr(chosen.daily_soundbox_deduction)}/day)</div>
+              <div style="font-size:13px;font-weight:700;">Selected: #${escHtml(chosen.rank)} ${escHtml(chosen.lender_name)} (${escHtml(chosen.tenure_days)}D · ${inr(chosen.daily_soundbox_deduction)}/day)</div>
               <button class="nb-btn nb-btn-black" ${chosen.within_safe_cap ? '' : 'disabled'} onclick="disburseNow()">
                 Disburse Directly to Supplier via Paytm Credit
               </button>
@@ -1195,7 +1201,7 @@
           </div>`;
       } else {
         const rep = st.fraud_savings_report || {};
-        const discList = (rep.discrepancies || []).map((d) => `<li><strong>${d.sku}</strong> — ${(d.reasons || []).join('; ')} (${inr(d.variance_inr)})</li>`).join('');
+        const discList = (rep.discrepancies || []).map((d) => `<li><strong>${escHtml(d.sku)}</strong> — ${escHtml((d.reasons || []).join('; '))} (${inr(d.variance_inr)})</li>`).join('');
         el.innerHTML = `
           <div class="nb-card nb-card-dark">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
@@ -1204,7 +1210,7 @@
             </div>
             <ul style="color:var(--sage);margin:12px 0 14px 18px;font-size:14px;">${discList}</ul>
             <div style="background:var(--yellow);color:var(--black);border:2px solid var(--black);border-radius:12px;padding:14px;font-weight:700;font-size:13px;">
-              RECOMMENDED ACTION: ${rep.recommended_action || 'Hold disbursement until revised GST invoice matches physical GRN.'}
+              RECOMMENDED ACTION: ${escHtml(rep.recommended_action || 'Hold disbursement until revised GST invoice matches physical GRN.')}
             </div>
           </div>`;
       }
@@ -1216,6 +1222,10 @@
     }
 
     // Boot live end-to-end
+    document.getElementById('creditPanel').addEventListener('click', (e) => {
+      const card = e.target.closest('.nb-offer[data-lender-id]');
+      if (card) selectOffer(card.dataset.lenderId);
+    });
     (async () => {
       await loadHealth();
       await runPreset('kirana');
